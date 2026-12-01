@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفضلتي - My Favorites - BASIRA IMAN</title>
+    <meta name="description" content="مفضلتي في بصيرة إيمان - الآيات المحفوظة للتأمل والعودة السريعة.">
+    <meta name="theme-color" content="#1B5E20">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="مفضلتي - My Favorites - BASIRA IMAN">
+    <meta property="og:description" content="قائمة الآيات المحفوظة في مفضلتك على موقع بصيرة إيمان.">
+    <meta property="og:site_name" content="BASIRA IMAN - بصيرة إيمان">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-moon">🌙</div>
+            <div class="loading-stars">
+                <span class="star">✨</span>
+                <span class="star">⭐</span>
+                <span class="star">✨</span>
+            </div>
+            <div class="loading-text">بصيرة إيمان</div>
+            <div class="loading-text-en">BASIRA IMAN</div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <div class="loading-subtitle">Insight of Faith</div>
+        </div>
+    </div>
+
+    <!-- النقاط البيضاء المتحركة -->
+    <div class="floating-dots" id="floatingDots"></div>
+
+    <!-- تذكير الصلاة على النبي -->
+    <div class="prayer-reminder">
+        <div class="prayer-ar">صل على النبي محمد 💚</div>
+        <div class="prayer-en">Peace and blessings be upon our Prophet Muhammad</div>
+    </div>
+
+    <!-- زر الوضع الداكن/الفاتح -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="تبديل الوضع | Toggle Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="page-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+                <span>العودة للرئيسية</span>
+                <span class="back-btn-en">Back to Home</span>
+            </a>
+            <div class="page-title">
+                <h1 class="title-ar">مفضلتي</h1>
+                <p class="title-en">My Favorites</p>
+            </div>
+        </header>
+
+        <!-- قائمة المفضلة -->
+        <div id="favoritesContainer">
+            <!-- سيتم ملؤها بواسطة JavaScript -->
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+    <script>
+        const favEmotionMeta = {
+            happy: { name_ar: 'سعيد', name_en: 'Happy', color: '#D49B00' },
+            angry: { name_ar: 'الغضب', name_en: 'Angry', color: '#DC2626' },
+            sad: { name_ar: 'حزن', name_en: 'Sad', color: '#2563EB' },
+            alone: { name_ar: 'وحدة', name_en: 'Alone', color: '#6B7280' },
+            penitent: { name_ar: 'الندم', name_en: 'Penitent', color: '#795548' },
+            afraid: { name_ar: 'الخوف', name_en: 'Afraid', color: '#18181B' },
+            lost: { name_ar: 'تائه', name_en: 'Lost', color: '#16A34A' },
+            message: { name_ar: 'رسالة', name_en: 'Message', color: '#7C3AED' }
+        };
+
+        let activeFavFilter = 'all';
+        let favAudioMap = {};
+        let favAudio = new Audio();
+        let activeFavAudioKey = null;
+
+        fetch('audio_map.json?v=3')
+            .then(r => r.ok ? r.json() : {})
+            .then(aMap => {
+                favAudioMap = aMap || {};
+                displayFavorites();
+            })
+            .catch(() => {});
+
+        function formatFavCountAr(n) {
+            if (n === 1) return 'عنصر واحد محفوظ';
+            if (n === 2) return 'عنصران محفوظان';
+            if (n >= 3 && n <= 10) return `${n} عناصر محفوظة`;
+            return `${n} عنصراً محفوظاً`;
+        }
+
+        function stopFavAudio() {
+            favAudio.pause();
+            favAudio.currentTime = 0;
+            activeFavAudioKey = null;
+            document.querySelectorAll('.fav-audio-btn').forEach(btn => {
+                btn.classList.remove('playing');
+                const ic = btn.querySelector('i');
+                const sp = btn.querySelector('.fav-audio-label');
+                if (ic) ic.className = 'fas fa-volume-up';
+                if (sp) sp.textContent = 'استمع';
+            });
+        }
+
+        function toggleFavAudio(audioKey, src) {
+            if (!src) return;
+            if (activeFavAudioKey === audioKey && !favAudio.paused) {
+                stopFavAudio();
+                return;
+            }
+            stopFavAudio();
+            activeFavAudioKey = audioKey;
+            favAudio.src = src;
+            favAudio.play().then(() => {
+                const btn = document.querySelector(`.fav-audio-btn[data-audio-key="${audioKey}"]`);
+                if (btn) {
+                    btn.classList.add('playing');
+                    const ic = btn.querySelector('i');
+                    const sp = btn.querySelector('.fav-audio-label');
+                    if (ic) ic.className = 'fas fa-pause';
+                    if (sp) sp.textContent = 'إيقاف';
+                }
+            }).catch(() => {
+                stopFavAudio();
+                showNotification('تعذر تشغيل التلاوة | Audio playback failed');
+            });
+        }
+        favAudio.addEventListener('ended', stopFavAudio);
+
+        function setFavFilter(filterKey) {
+            activeFavFilter = filterKey;
+            displayFavorites();
+        }
+
+        function toggleClearConfirm(show) {
+            const bar = document.getElementById('clearConfirmBar');
+            if (bar) bar.classList.toggle('show', !!show);
+        }
+
+        function clearAllFavorites() {
+            stopFavAudio();
+            localStorage.setItem('favorites', '[]');
+            activeFavFilter = 'all';
+            displayFavorites();
+            showNotification('تم مسح جميع المفضلة | All favorites cleared');
+        }
+
+        // عرض المفضلة
+        function displayFavorites() {
+            const container = document.getElementById('favoritesContainer');
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+            if (favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="favorites-empty">
+                        <div class="favorites-empty-icon">💔</div>
+                        <div class="favorites-empty-text">لا توجد عناصر في المفضلة</div>
+                        <div class="favorites-empty-text-en">No items in favorites</div>
+                        <div class="favorites-empty-hint">قم بإضافة آيات من صفحة آيات المشاعر أو برطمان المشاعر</div>
+                        <div class="favorites-empty-hint-en">Add verses from Verses of Emotions or Jar of Feelings</div>
+                        <div class="favorites-empty-actions">
+                            <a href="ayat.html" class="action-btn">
+                                <i class="fas fa-book-open"></i>
+                                <span>تصفح آيات المشاعر</span>
+                                <span class="action-btn-en">Browse Verses</span>
+                            </a>
+                            <a href="jar.html" class="action-btn" style="background: #FF9800;">
+                                <i class="fas fa-magic"></i>
+                                <span>جرّب البرطمان</span>
+                                <span class="action-btn-en">Try the Jar</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // حساب أعداد المشاعر المتوفرة
+            const emotionCounts = {};
+            favorites.forEach(item => {
+                const key = item.emotionKey || 'other';
+                emotionCounts[key] = (emotionCounts[key] || 0) + 1;
+            });
+
+            if (activeFavFilter !== 'all' && !emotionCounts[activeFavFilter]) {
+                activeFavFilter = 'all';
+            }
+
+            const filteredItems = favorites
+                .map((item, origIndex) => ({ item, origIndex }))
+                .filter(({ item }) => activeFavFilter === 'all' || (item.emotionKey || 'other') === activeFavFilter);
+
+            const pillsHtml = [
+                `<button type="button" class="fav-filter-pill ${activeFavFilter === 'all' ? 'active' : ''}" style="--pill-color: #2E7D32;" onclick="setFavFilter('all')">الكل (${favorites.length}) <span class="action-btn-en">All</span></button>`,
+                ...Object.keys(emotionCounts).map(key => {
+                    const meta = favEmotionMeta[key];
+                    const labelAr = meta ? meta.name_ar : 'أخرى';
+                    const labelEn = meta ? meta.name_en : 'Other';
+                    const color = meta ? meta.color : '#607D8B';
+                    return `<button type="button" class="fav-filter-pill ${activeFavFilter === key ? 'active' : ''}" style="--pill-color: ${color};" onclick="setFavFilter('${escapeHtml(key)}')">${escapeHtml(labelAr)} (${emotionCounts[key]}) <span class="action-btn-en">${escapeHtml(labelEn)}</span></button>`;
+                })
+            ].join('');
+
+            const toolbarHtml = `
+                <div class="favorites-toolbar">
+                    <div class="favorites-toolbar-top">
+                        <div class="favorites-count" id="favoritesCount">
+                            <span>لديك ${formatFavCountAr(favorites.length)}</span>
+                            <span class="favorites-count-en">${favorites.length} saved ${favorites.length === 1 ? 'item' : 'items'}</span>
+                        </div>
+                        <button type="button" class="favorites-clear-btn" id="clearAllFavsBtn" onclick="toggleClearConfirm(true)">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>حذف الكل</span>
+                            <span class="favorites-clear-en action-btn-en">Clear All</span>
+                        </button>
+                    </div>
+                    <div class="favorites-confirm-bar" id="clearConfirmBar">
+                        <div>
+                            <span>هل أنت متأكد من حذف جميع العناصر من المفضلة؟</span>
+                            <span class="favorites-confirm-en action-btn-en">Are you sure you want to clear all favorites?</span>
+                        </div>
+                        <div class="favorites-confirm-actions">
+                            <button type="button" class="favorites-confirm-yes" id="confirmClearYes" onclick="clearAllFavorites()">نعم، احذف الكل | Yes</button>
+                            <button type="button" class="favorites-confirm-no" id="confirmClearNo" onclick="toggleClearConfirm(false)">إلغاء | Cancel</button>
+                        </div>
+                    </div>
+                    <div class="favorites-filter-pills" id="favoritesFilterPills">${pillsHtml}</div>
+                </div>
+            `;
+
+            const listHtml = filteredItems.map(({ item, origIndex }) => {
+                const isVerse = item.type === 'verse';
+                const typeText = isVerse ? 'آية' : 'حديث';
+                const typeTextEn = isVerse ? 'Verse' : 'Hadith';
+                const meta = favEmotionMeta[item.emotionKey];
+                const emotionLabel = meta ? meta.name_ar : item.emotion;
+                const emotionText = emotionLabel ? ` - ${escapeHtml(emotionLabel)}` : '';
+                const borderColor = meta
+                    ? meta.color
+                    : (/^#[0-9A-Fa-f]{3,6}$/.test(item.color || '') ? item.color : '#E91E63');
+                const itemName = item.name || '';
+                const itemText = item.text || '';
+                const safeEmotionKey = escapeHtml(item.emotionKey || '');
+                const audioKey = `${item.emotionKey || ''}_${Number(item.verseIndex) || 0}`;
+                const audioSrc = isVerse ? favAudioMap[audioKey] : null;
+                const isPlayingThis = activeFavAudioKey === audioKey && !favAudio.paused;
+
+                return `
+                    <div class="favorite-item" style="border-right-color: ${borderColor};">
+                        <div class="favorite-item-header">
+                            <div class="favorite-item-title">${escapeHtml(itemName)}</div>
+                            <div class="favorite-item-type" style="background: ${borderColor};">${typeText} (${typeTextEn})${emotionText}</div>
+                        </div>
+                        <div class="favorite-item-text">${escapeHtml(itemText.substring(0, 220))}${itemText.length > 220 ? '...' : ''}</div>
+                        <div class="favorite-item-actions">
+                            <button type="button" onclick="viewItem('${isVerse ? 'verse' : 'hadith'}', '${safeEmotionKey}', ${Number(item.verseIndex) || 0}, ${Number(item.hadithId) || 0})" class="action-btn">
+                                <i class="fas fa-eye"></i>
+                                <span>عرض</span>
+                                <span class="action-btn-en">View</span>
+                            </button>
+                            ${audioSrc ? `
+                            <button type="button" onclick="toggleFavAudio('${escapeHtml(audioKey)}', '${escapeHtml(audioSrc)}')" class="action-btn fav-audio-btn ${isPlayingThis ? 'playing' : ''}" data-audio-key="${escapeHtml(audioKey)}">
+                                <i class="fas ${isPlayingThis ? 'fa-pause' : 'fa-volume-up'}"></i>
+                                <span class="fav-audio-label">${isPlayingThis ? 'إيقاف' : 'استمع'}</span>
+                                <span class="action-btn-en">Listen</span>
+                            </button>` : ''}
+                            <button type="button" onclick="copyFavorite(${origIndex})" class="action-btn copy-btn">
+                                <i class="fas fa-copy"></i>
+                                <span>نسخ</span>
+                                <span class="action-btn-en">Copy</span>
+                            </button>
+                            <button type="button" onclick="shareFavorite(${origIndex})" class="action-btn share-btn">
+                                <i class="fas fa-share-alt"></i>
+                                <span>مشاركة</span>
+                                <span class="action-btn-en">Share</span>
+                            </button>
+                            <button type="button" onclick="removeFavorite(${origIndex})" class="remove-favorite-btn">
+                                <i class="fas fa-trash"></i>
+                                <span>حذف</span>
+                                <span class="remove-btn-en">Delete</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = toolbarHtml + '<div class="favorites-list">' + listHtml + '</div>';
+        }
+
+        // عرض العنصر
+        function viewItem(type, emotionKey, verseIndex, hadithId) {
+            if (type === 'verse') {
+                window.location.href = `ayat.html#${emotionKey}_${verseIndex}`;
+            } else if (type === 'hadith') {
+                window.location.href = `hadiths.html#hadith_${hadithId}`;
+            }
+        }
+
+        // نسخ العنصر
+        function copyFavorite(origIndex) {
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const item = favorites[origIndex];
+            if (!item) return;
+            const copyText = `${item.text || ''}\n\n— ${item.name || ''}\nBASIRA IMAN`;
+            writeToClipboard(copyText, 'تم نسخ الآية الكريمة | Verse copied');
+        }
+
+        // مشاركة العنصر
+        function shareFavorite(origIndex) {
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const item = favorites[origIndex];
+            if (!item) return;
+            const relativeTarget = item.type === 'verse'
+                ? `ayat.html#${item.emotionKey || ''}_${Number(item.verseIndex) || 0}`
+                : `hadiths.html#hadith_${Number(item.hadithId) || 0}`;
+            const shareUrl = new URL(relativeTarget, window.location.href).href;
+            const shareText = `${item.text || ''}\n\n— ${item.name || ''}\n`;
+            if (navigator.share) {
+                navigator.share({
+                    title: `BASIRA IMAN - ${item.name || ''}`,
+                    text: shareText,
+                    url: shareUrl
+                }).catch(err => {
+                    if (err && err.name !== 'AbortError') {
+                        writeToClipboard(`${shareText}${shareUrl}`, 'تم نسخ رابط الآية للمشاركة | Link copied');
+                    }
+                });
+            } else {
+                writeToClipboard(`${shareText}${shareUrl}`, 'تم نسخ رابط الآية للمشاركة | Link copied');
+            }
+        }
+
+        // حذف من المفضلة
+        function removeFavorite(origIndex) {
+            stopFavAudio();
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            favorites.splice(origIndex, 1);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            displayFavorites();
+            showNotification('تم الحذف من المفضلة | Removed from favorites');
+        }
+
+        // تحميل المفضلة عند فتح الصفحة
+        window.addEventListener('load', displayFavorites);
+    </script>
+</body>
+</html>

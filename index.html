@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASIRA IMAN - بصيرة إيمان</title>
+    <meta name="description" content="بصيرة إيمان - مساحة للتأمل والتدبر في آيات القرآن الكريم حسب مشاعرك وحالاتك اليومية | Insight of Faith">
+    <meta name="theme-color" content="#1B5E20">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BASIRA IMAN - بصيرة إيمان">
+    <meta property="og:description" content="مساحة للتأمل في آيات القرآن الكريم وتفسيراتها المبسطة باللغتين العربية والإنجليزية.">
+    <meta property="og:site_name" content="BASIRA IMAN - بصيرة إيمان">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-moon">🌙</div>
+            <div class="loading-stars">
+                <span class="star">✨</span>
+                <span class="star">⭐</span>
+                <span class="star">✨</span>
+            </div>
+            <div class="loading-text">بصيرة إيمان</div>
+            <div class="loading-text-en">BASIRA IMAN</div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <div class="loading-subtitle">Insight of Faith</div>
+        </div>
+    </div>
+
+    <!-- النقاط البيضاء المتحركة -->
+    <div class="floating-dots" id="floatingDots"></div>
+
+    <!-- تذكير الصلاة على النبي -->
+    <div class="prayer-reminder">
+        <div class="prayer-ar">صل على النبي محمد 💚</div>
+        <div class="prayer-en">Peace and blessings be upon our Prophet Muhammad</div>
+    </div>
+
+    <!-- زر الوضع الداكن/الفاتح -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="تبديل الوضع | Toggle Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- عنوان الموقع -->
+        <div class="site-title">
+            <h1 class="site-name">BASIRA IMAN</h1>
+            <div class="site-subtitle">
+                <span class="subtitle-ar">بصيرة إيمان</span>
+                <span class="subtitle-en">Insight of Faith</span>
+            </div>
+        </div>
+
+        <!-- آية اليوم -->
+        <div class="verse-of-day" id="verseOfDay">
+            <div class="vod-header">
+                <div class="vod-icon">📖</div>
+                <div class="vod-title">
+                    <span class="vod-title-ar">آية اليوم</span>
+                    <span class="vod-title-en">Verse of the Day</span>
+                </div>
+            </div>
+            <div class="vod-content">
+                <p class="vod-text" id="vodText">جاري التحميل...</p>
+                <p class="vod-ref" id="vodRef"></p>
+                <p class="vod-english" id="vodEnglish"></p>
+            </div>
+            <div class="vod-actions">
+                <button onclick="refreshVerseOfDay()" class="vod-refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>آية جديدة</span>
+                    <span class="vod-refresh-en">New Verse</span>
+                </button>
+                <button onclick="goToVerseOfDay()" class="vod-read-btn">
+                    <i class="fas fa-book-open"></i>
+                    <span>قراءة المزيد</span>
+                    <span class="vod-read-en">Read More</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- الخيارات الرئيسية -->
+        <div class="main-options">
+            <div class="options-container">
+                <!-- عن بصيرة إيمان -->
+                <a href="about.html" class="option-card about-card">
+                    <div class="option-icon">🌙</div>
+                    <div class="option-content">
+                        <div class="option-title-ar">عن بصيرة إيمان</div>
+                        <div class="option-title-en">About Basira Iman</div>
+                    </div>
+                </a>
+
+                <!-- آيات المشاعر -->
+                <a href="ayat.html" class="option-card">
+                    <div class="option-icon">📖</div>
+                    <div class="option-content">
+                        <div class="option-title-ar">آيات المشاعر</div>
+                        <div class="option-title-en">Verses of Emotions</div>
+                    </div>
+                </a>
+
+                <!-- وصايا النبي -->
+                <a href="hadiths.html" class="option-card" style="display: none;">
+                    <div class="option-icon">✨</div>
+                    <div class="option-content">
+                        <div class="option-title-ar">وصايا النبي</div>
+                        <div class="option-title-en">Prophet's Teachings</div>
+                    </div>
+                </a>
+
+                <!-- مفضلتي -->
+                <a href="favorites.html" class="option-card">
+                    <div class="option-icon">💖</div>
+                    <div class="option-content">
+                        <div class="option-title-ar">مفضلتي</div>
+                        <div class="option-title-en">My Favorites</div>
+                    </div>
+                </a>
+
+                <!-- للتواصل معنا -->
+                <a href="contact.html" class="option-card">
+                    <div class="option-icon">📞</div>
+                    <div class="option-content">
+                        <div class="option-title-ar">للتواصل معنا</div>
+                        <div class="option-title-en">Contact Us</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
+    <script>
+        // آية اليوم
+        let versesData = null;
+        let currentVOD = null;
+
+        function loadVerseOfDay() {
+            fetch('verses_data.json?v=3')
+                .then(response => response.json())
+                .then(data => {
+                    versesData = data;
+                    displayVerseOfDay();
+                })
+                .catch(error => {
+                    const fallbackVerses = [
+                        { text: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ", english: "And whoever fears Allah, He will make for him a way out and will provide for him from where he does not expect.", ref: "الطلاق: 2-3", emotion: 'happy', index: 0 },
+                        { text: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", english: "Indeed, with hardship [will be] ease.", ref: "الشرح: 6", emotion: 'sad', index: 0 },
+                        { text: "وَقُل رَّبِّ زِدْنِي عِلْمًا", english: "And say, 'My Lord, increase me in knowledge.'", ref: "طه: 114", emotion: 'message', index: 0 },
+                        { text: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ", english: "And when My servants ask you concerning Me, indeed I am near.", ref: "البقرة: 186", emotion: 'alone', index: 0 },
+                        { text: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", english: "My Lord, forgive me and my parents and the believers the Day the account is established.", ref: "إبراهيم: 41", emotion: 'penitent', index: 0 }
+                    ];
+                    const randomIndex = Math.floor(Math.random() * fallbackVerses.length);
+                    currentVOD = fallbackVerses[randomIndex];
+                    document.getElementById('vodText').textContent = currentVOD.text;
+                    document.getElementById('vodRef').textContent = currentVOD.ref;
+                    document.getElementById('vodEnglish').textContent = currentVOD.english;
+                });
+        }
+
+        function displayVerseOfDay() {
+            if (!versesData) return;
+            const today = new Date();
+            const daySeed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+            let allVerses = [];
+            Object.keys(versesData).forEach(emotionKey => {
+                const data = versesData[emotionKey];
+                data.verses.forEach((verse, index) => {
+                    allVerses.push({ text: verse.text, name: verse.name, english: verse.english, emotion: emotionKey, index: index });
+                });
+            });
+            const seedRandom = (seed) => {
+                let x = Math.sin(seed) * 10000;
+                return x - Math.floor(x);
+            };
+            const verseIndex = Math.floor(seedRandom(daySeed) * allVerses.length);
+            currentVOD = allVerses[verseIndex];
+            document.getElementById('vodText').textContent = currentVOD.text;
+            document.getElementById('vodRef').textContent = currentVOD.name;
+            document.getElementById('vodEnglish').textContent = extractEnglishTranslation(currentVOD.english);
+        }
+
+        function refreshVerseOfDay() {
+            if (!versesData) { loadVerseOfDay(); return; }
+            let allVerses = [];
+            Object.keys(versesData).forEach(emotionKey => {
+                const data = versesData[emotionKey];
+                data.verses.forEach((verse, index) => {
+                    allVerses.push({ text: verse.text, name: verse.name, english: verse.english, emotion: emotionKey, index: index });
+                });
+            });
+            const randomIndex = Math.floor(Math.random() * allVerses.length);
+            currentVOD = allVerses[randomIndex];
+            const vodContent = document.querySelector('.vod-content');
+            vodContent.style.opacity = '0';
+            vodContent.style.transform = 'translateY(10px)';
+            setTimeout(() => {
+                document.getElementById('vodText').textContent = currentVOD.text;
+                document.getElementById('vodRef').textContent = currentVOD.name;
+                document.getElementById('vodEnglish').textContent = extractEnglishTranslation(currentVOD.english);
+                vodContent.style.opacity = '1';
+                vodContent.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        function goToVerseOfDay() {
+            if (currentVOD && currentVOD.emotion !== undefined) {
+                window.location.href = `ayat.html#${currentVOD.emotion}_${currentVOD.index}`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadVerseOfDay);
+    </script>
+</body>
+</html>

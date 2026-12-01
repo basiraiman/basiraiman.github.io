@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برطمان المشاعر - Jar of Feelings - BASIRA IMAN</title>
+    <meta name="description" content="برطمان المشاعر - تجربة رقمية وتفاعلية لسحب آيات القرآن الكريم والتأمل فيها بصوت الشيخ سعود الشريم.">
+    <meta name="theme-color" content="#1B5E20">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="برطمان المشاعر - Jar of Feelings - BASIRA IMAN">
+    <meta property="og:description" content="افتح البرطمان الرقمي واسحب قصاصة قرآنية للتأمل اليومي.">
+    <meta property="og:site_name" content="BASIRA IMAN - بصيرة إيمان">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-moon">🌙</div>
+            <div class="loading-stars">
+                <span class="star">✨</span>
+                <span class="star">⭐</span>
+                <span class="star">✨</span>
+            </div>
+            <div class="loading-text">بصيرة إيمان</div>
+            <div class="loading-text-en">BASIRA IMAN</div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <div class="loading-subtitle">Insight of Faith</div>
+        </div>
+    </div>
+
+    <!-- النقاط البيضاء المتحركة -->
+    <div class="floating-dots" id="floatingDots"></div>
+
+    <!-- تذكير الصلاة على النبي -->
+    <div class="prayer-reminder">
+        <div class="prayer-ar">صل على النبي محمد 💚</div>
+        <div class="prayer-en">Peace and blessings be upon our Prophet Muhammad</div>
+    </div>
+
+    <!-- زر الوضع الداكن/الفاتح -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="تبديل الوضع | Toggle Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="page-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+                <span>العودة للرئيسية</span>
+                <span class="back-btn-en">Back to Home</span>
+            </a>
+            <div class="page-title">
+                <h1 class="title-ar">برطمان المشاعر</h1>
+                <p class="title-en">Jar of Feelings</p>
+            </div>
+        </header>
+
+        <!-- Navigation Buttons -->
+        <div class="jar-nav-buttons">
+            <a href="index.html" class="jar-nav-btn">
+                <i class="fas fa-home"></i>
+                <span>الصفحة الرئيسية</span>
+                <span class="jar-nav-btn-en">Home</span>
+            </a>
+            <a href="about.html" class="jar-nav-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>عن بصيرة إيمان</span>
+                <span class="jar-nav-btn-en">About Basira Iman</span>
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="jar-hero scroll-reveal revealed">
+            <div class="jar-hero-content">
+                <div class="jar-hero-icon">🫙</div>
+                <div class="jar-hero-text">
+                    <p class="jar-hero-ar">أحيانًا لا نبحث عن المزيد من الكلمات...</p>
+                    <p class="jar-hero-ar">بل عن الكلمة التي نحتاجها الآن.</p>
+                    <p class="jar-hero-en">Sometimes we are not looking for more words...</p>
+                    <p class="jar-hero-en">We are looking for the word we need right now.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Digital Jar Experience -->
+        <section class="jar-section" id="digitalJarSection">
+            <div class="jar-section-content">
+                <div class="digital-jar-card">
+                    <div class="digital-jar-topbar">
+                        <div class="digital-jar-badge">
+                            <span>✨</span>
+                            <span>جرّب البرطمان رقمياً | Try the Digital Jar</span>
+                        </div>
+                        <button type="button" class="jar-sound-toggle" id="jarSoundToggle" onclick="toggleJarSound()">
+                            <i class="fas fa-volume-up" id="jarSoundIcon"></i>
+                            <span id="jarSoundLabel">الصوت مفعّل | Sound On</span>
+                        </button>
+                    </div>
+
+                    <h2 class="jar-section-title">افتح البرطمان واسحب ورقتك</h2>
+                    <p class="jar-section-title-en" style="margin-bottom: 10px;">Open the jar, pick a paper, and pause with a verse</p>
+
+                    <div class="jar-emotion-pills" id="jarEmotionPills">
+                        <button type="button" class="jar-pill active" style="--pill-color: #FF9800;" data-emotion="all" onclick="selectJarEmotion('all', this)">الكل (عشوائي) | All</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #D49B00;" data-emotion="happy" onclick="selectJarEmotion('happy', this)">سعيد | Happy</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #2563EB;" data-emotion="sad" onclick="selectJarEmotion('sad', this)">حزن | Sad</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #6B7280;" data-emotion="alone" onclick="selectJarEmotion('alone', this)">وحدة | Alone</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #18181B;" data-emotion="afraid" onclick="selectJarEmotion('afraid', this)">خوف | Afraid</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #16A34A;" data-emotion="lost" onclick="selectJarEmotion('lost', this)">تائه | Lost</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #DC2626;" data-emotion="angry" onclick="selectJarEmotion('angry', this)">غضب | Angry</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #795548;" data-emotion="penitent" onclick="selectJarEmotion('penitent', this)">ندم | Penitent</button>
+                        <button type="button" class="jar-pill" style="--pill-color: #7C3AED;" data-emotion="message" onclick="selectJarEmotion('message', this)">رسالة | Message</button>
+                    </div>
+
+                    <div class="digital-jar-stage">
+                        <div class="sim-jar-wrapper" id="simJarWrapper" onclick="startDigitalJarExperience()" title="اضغط لفتح البرطمان وسحب ورقة">
+                            <div class="sim-sparkles-burst" id="simSparklesBurst">
+                                <span>✨</span><span>⭐</span><span>✨</span><span>🌟</span>
+                            </div>
+                            <div class="sim-rising-paper" id="simRisingPaper"></div>
+                            <div class="sim-jar-lid" id="simJarLid">
+                                <div class="sim-lid-knob"></div>
+                                <div class="sim-lid-cap"></div>
+                            </div>
+                            <div class="sim-jar-neck"></div>
+                            <div class="sim-jar-glass">
+                                <div class="sim-jar-tag">بصيرة إيمان</div>
+                                <div class="sim-jar-slips-pile">
+                                    <div class="sim-slip s1"></div>
+                                    <div class="sim-slip s2"></div>
+                                    <div class="sim-slip s3"></div>
+                                    <div class="sim-slip s4"></div>
+                                    <div class="sim-slip s5"></div>
+                                    <div class="sim-slip s6"></div>
+                                    <div class="sim-slip s2"></div>
+                                    <div class="sim-slip s1"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sim-jar-shadow"></div>
+
+                        <div class="sim-status-text" id="simStatusText">اضغط على البرطمان أو الزر لسحب آية | Tap the jar to pick a verse</div>
+
+                        <button type="button" class="sim-draw-btn" id="simDrawBtn" onclick="startDigitalJarExperience()">
+                            <i class="fas fa-hand-sparkles"></i>
+                            <span>افتح البرطمان واسحب ورقة</span>
+                            <span class="sim-draw-btn-en">Pick a Paper</span>
+                        </button>
+                    </div>
+
+                    <div class="drawn-paper-card" id="drawnPaperCard">
+                        <div class="drawn-paper-badge" id="drawnPaperBadge"></div>
+                        <p class="drawn-paper-arabic" id="drawnPaperArabic"></p>
+                        <p class="drawn-paper-ref" id="drawnPaperRef"></p>
+                        <p class="drawn-paper-english" id="drawnPaperEnglish"></p>
+                        <div class="drawn-paper-actions">
+                            <button type="button" class="action-btn" id="drawnAudioBtn" style="background: #2E7D32;" onclick="toggleDrawnAudio()">
+                                <i class="fas fa-volume-up" id="drawnAudioIcon"></i>
+                                <span id="drawnAudioText">استمع | Listen</span>
+                            </button>
+                            <a href="ayat.html" class="action-btn" id="drawnReadFullBtn">
+                                <i class="fas fa-book-open"></i>
+                                <span>التفسير كاملاً | Full Tafsir</span>
+                            </a>
+                            <button type="button" class="action-btn favorite-btn" id="drawnFavBtn" onclick="toggleDrawnFavorite()">
+                                <i class="fas fa-heart"></i>
+                                <span id="drawnFavBtnText">إضافة للمفضلة | Favorite</span>
+                            </button>
+                            <button type="button" class="action-btn" style="background: #FF9800;" onclick="startDigitalJarExperience()">
+                                <i class="fas fa-redo"></i>
+                                <span>ورقة أخرى | Pick Another</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: The Idea -->
+        <section class="jar-section scroll-reveal">
+            <div class="jar-section-content">
+                <p class="jar-text-ar">جاءت فكرة برطمان المشاعر من رغبة بسيطة:</p>
+                <p class="jar-text-en">The idea of Jar of Feelings came from a simple desire:</p>
+                <div class="jar-highlight">
+                    <p class="jar-text-ar">أن تكون هناك طريقة مختلفة للتوقف مع القرآن والتأمل في معانيه، بعيدًا عن التصفح السريع والقراءة العابرة.</p>
+                    <p class="jar-text-en">To create a different way of pausing with the Quran and reflecting on its meanings, away from fast scrolling and casual reading.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: How It Works -->
+        <section class="jar-section scroll-reveal">
+            <div class="jar-section-content">
+                <div class="section-header-card">
+                    <h2 class="jar-section-title">كيف تعمل التجربة؟</h2>
+                    <p class="jar-section-title-en">How does the experience work?</p>
+                </div>
+
+                <div class="jar-steps">
+                    <!-- Step 1: Open the Jar -->
+                    <div class="jar-step">
+                        <div class="jar-step-icon">
+                            <div class="anim-jar-open">
+                                <div class="jar-body">
+                                    <div class="jar-label">🫙</div>
+                                    <div class="jar-papers">
+                                        <div class="paper p1"></div>
+                                        <div class="paper p2"></div>
+                                        <div class="paper p3"></div>
+                                    </div>
+                                </div>
+                                <div class="jar-lid-anim">
+                                    <div class="lid-top"></div>
+                                    <div class="lid-ring"></div>
+                                </div>
+                                <div class="sparkles">
+                                    <span class="sparkle s1">✨</span>
+                                    <span class="sparkle s2">✨</span>
+                                    <span class="sparkle s3">✨</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="jar-step-text">
+                            <div class="jar-step-ar">افتح البرطمان</div>
+                            <div class="jar-step-en">Open the Jar</div>
+                        </div>
+                    </div>
+
+                    <div class="jar-step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+
+                    <!-- Step 2: Pick a Paper -->
+                    <div class="jar-step">
+                        <div class="jar-step-icon">
+                            <div class="anim-pick-paper">
+                                <div class="hand-container">
+                                    <div class="hand">🤚</div>
+                                    <div class="fingers">
+                                        <div class="finger f1"></div>
+                                        <div class="finger f2"></div>
+                                        <div class="finger f3"></div>
+                                    </div>
+                                </div>
+                                <div class="paper-slip">
+                                    <div class="slip-line"></div>
+                                    <div class="slip-line short"></div>
+                                    <div class="slip-icon">📜</div>
+                                </div>
+                                <div class="pick-glow"></div>
+                            </div>
+                        </div>
+                        <div class="jar-step-text">
+                            <div class="jar-step-ar">اختر ورقة</div>
+                            <div class="jar-step-en">Pick a Paper</div>
+                        </div>
+                    </div>
+
+                    <div class="jar-step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+
+                    <!-- Step 3: Scan QR Code -->
+                    <div class="jar-step">
+                        <div class="jar-step-icon">
+                            <div class="anim-scan-qr">
+                                <div class="qr-frame">
+                                    <div class="qr-corner tl"></div>
+                                    <div class="qr-corner tr"></div>
+                                    <div class="qr-corner bl"></div>
+                                    <div class="qr-corner br"></div>
+                                    <div class="qr-grid">
+                                        <div class="qr-dot d1"></div>
+                                        <div class="qr-dot d2"></div>
+                                        <div class="qr-dot d3"></div>
+                                        <div class="qr-dot d4"></div>
+                                        <div class="qr-dot d5"></div>
+                                        <div class="qr-dot d6"></div>
+                                        <div class="qr-dot d7"></div>
+                                        <div class="qr-dot d8"></div>
+                                    </div>
+                                </div>
+                                <div class="scan-line"></div>
+                                <div class="scan-phone">📱</div>
+                            </div>
+                        </div>
+                        <div class="jar-step-text">
+                            <div class="jar-step-ar">امسح رمز QR</div>
+                            <div class="jar-step-en">Scan the QR Code</div>
+                        </div>
+                    </div>
+
+                    <div class="jar-step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+
+                    <!-- Step 4: Open Verse & Explanation -->
+                    <div class="jar-step">
+                        <div class="jar-step-icon">
+                            <div class="anim-open-verse">
+                                <div class="book-container">
+                                    <div class="book-left">
+                                        <div class="book-line bl1"></div>
+                                        <div class="book-line bl2"></div>
+                                        <div class="book-line bl3"></div>
+                                    </div>
+                                    <div class="book-center"></div>
+                                    <div class="book-right">
+                                        <div class="book-line br1"></div>
+                                        <div class="book-line br2"></div>
+                                        <div class="book-line br3"></div>
+                                    </div>
+                                </div>
+                                <div class="verse-glow">
+                                    <span class="glow-text">﴿</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="jar-step-text">
+                            <div class="jar-step-ar">انتقل إلى الآية وتفسيرها</div>
+                            <div class="jar-step-en">Open the Verse and Its Explanation</div>
+                        </div>
+                    </div>
+
+                    <div class="jar-step-connector">
+                        <div class="connector-line"></div>
+                    </div>
+
+                    <!-- Step 5: Reflect -->
+                    <div class="jar-step">
+                        <div class="jar-step-icon">
+                            <div class="anim-reflect">
+                                <div class="person-head">
+                                    <div class="face">
+                                        <div class="eye left"></div>
+                                        <div class="eye right"></div>
+                                        <div class="smile"></div>
+                                    </div>
+                                </div>
+                                <div class="thought-bubbles">
+                                    <div class="bubble b1">💭</div>
+                                    <div class="bubble b2">🌙</div>
+                                    <div class="bubble b3">✨</div>
+                                </div>
+                                <div class="calm-aura"></div>
+                            </div>
+                        </div>
+                        <div class="jar-step-text">
+                            <div class="jar-step-ar">خذ لحظة للتأمل</div>
+                            <div class="jar-step-en">Take a Moment to Reflect</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Why Was It Created? -->
+        <section class="jar-section scroll-reveal">
+            <div class="jar-section-content">
+                <h2 class="jar-section-title">لماذا صُمم برطمان المشاعر؟</h2>
+                <p class="jar-section-title-en">Why was Jar of Feelings created?</p>
+                <div class="jar-highlight">
+                    <p class="jar-text-ar">ليس الهدف أن تختار آية عشوائية فحسب.</p>
+                    <p class="jar-text-en">The goal is not simply to pick a random verse.</p>
+                </div>
+                <div class="jar-text-block">
+                    <p class="jar-text-ar">بل أن تمنح نفسك لحظة توقف.</p>
+                    <p class="jar-text-en">The goal is to give yourself a moment to pause.</p>
+                </div>
+                <div class="jar-text-block">
+                    <p class="jar-text-ar">لحظة تبتعد فيها عن سرعة اليوم، وتتأمل معنى قد يكون أقرب إليك مما تتوقع.</p>
+                    <p class="jar-text-en">A moment away from the speed of everyday life, where you can reflect on a meaning that may be closer to you than you realize.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: What Will You Find Inside? -->
+        <section class="jar-section scroll-reveal">
+            <div class="jar-section-content">
+                <h2 class="jar-section-title">ماذا ستجد داخله؟</h2>
+                <p class="jar-section-title-en">What will you find inside?</p>
+                <div class="jar-items">
+                    <div class="jar-item">
+                        <div class="jar-item-icon">📜</div>
+                        <div class="jar-item-text">
+                            <div class="jar-item-ar">آيات مختارة</div>
+                            <div class="jar-item-en">Carefully selected verses</div>
+                        </div>
+                    </div>
+                    <div class="jar-item">
+                        <div class="jar-item-icon">🔗</div>
+                        <div class="jar-item-text">
+                            <div class="jar-item-ar">رموز QR مرتبطة بالموقع</div>
+                            <div class="jar-item-en">QR codes linked to the website</div>
+                        </div>
+                    </div>
+                    <div class="jar-item">
+                        <div class="jar-item-icon">📖</div>
+                        <div class="jar-item-text">
+                            <div class="jar-item-ar">تفسيرات مبسطة</div>
+                            <div class="jar-item-en">Simplified explanations</div>
+                        </div>
+                    </div>
+                    <div class="jar-item">
+                        <div class="jar-item-icon">🤲</div>
+                        <div class="jar-item-text">
+                            <div class="jar-item-ar">مساحة للتأمل والتفكر</div>
+                            <div class="jar-item-en">Space for reflection and contemplation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Section: Contact CTA -->
+        <section class="jar-section scroll-reveal">
+            <div class="jar-section-content jar-cta">
+                <h2 class="jar-section-title">هل ترغب في تجربة برطمان المشاعر؟</h2>
+                <p class="jar-section-title-en">Would you like to experience Jar of Feelings?</p>
+                <button class="jar-contact-btn" onclick="toggleContactExpand()">
+                    <span>تواصل معنا</span>
+                    <span class="jar-contact-btn-en">Contact Us</span>
+                    <i class="fas fa-chevron-down" id="contactChevron"></i>
+                </button>
+
+                <!-- Expandable Contact Section -->
+                <div class="jar-contact-expand" id="jarContactExpand">
+                    <div class="jar-contact-grid">
+                        <a href="https://wa.me/201021937293" target="_blank" rel="noopener noreferrer" class="jar-contact-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>واتساب</span>
+                            <span class="jar-contact-link-en">WhatsApp</span>
+                        </a>
+                        <a href="https://www.instagram.com/basira_iman?igsh=MTN1bmZlYnB6M2FjbQ==" target="_blank" rel="noopener noreferrer" class="jar-contact-link instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span>إنستغرام</span>
+                            <span class="jar-contact-link-en">Instagram</span>
+                        </a>
+                        <a href="https://tiktok.com/@basiraiiman" target="_blank" rel="noopener noreferrer" class="jar-contact-link tiktok">
+                            <i class="fab fa-tiktok"></i>
+                            <span>تيك توك</span>
+                            <span class="jar-contact-link-en">TikTok</span>
+                        </a>
+                        <a href="https://www.facebook.com/share/1E5ADXw31s/" target="_blank" rel="noopener noreferrer" class="jar-contact-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>فيسبوك</span>
+                            <span class="jar-contact-link-en">Facebook</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js?v=2"></script>
+    <script>
+        // Scroll reveal animations
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', initScrollReveal);
+
+        // Expandable contact section
+        function toggleContactExpand() {
+            const expand = document.getElementById('jarContactExpand');
+            const chevron = document.getElementById('contactChevron');
+            expand.classList.toggle('expanded');
+            chevron.classList.toggle('rotated');
+        }
+
+        // ========================
+        // Digital Interactive Jar
+        // ========================
+        let jarVersesData = null;
+        let jarAudioMap = {};
+        let jarVerseAudio = new Audio();
+        let selectedJarEmotion = 'all';
+        let isJarAnimating = false;
+        let currentDrawnVerse = null;
+        let jarSoundMuted = localStorage.getItem('jarSoundMuted') === '1';
+        let audioCtx = null;
+
+        const jarEmotionMeta = {
+            happy: { name_ar: 'سعيد', name_en: 'Happy', color: '#D49B00' },
+            angry: { name_ar: 'الغضب', name_en: 'Angry', color: '#DC2626' },
+            sad: { name_ar: 'حزن', name_en: 'Sad', color: '#2563EB' },
+            alone: { name_ar: 'وحدة', name_en: 'Alone', color: '#6B7280' },
+            penitent: { name_ar: 'الندم', name_en: 'Penitent', color: '#795548' },
+            afraid: { name_ar: 'الخوف', name_en: 'Afraid', color: '#18181B' },
+            lost: { name_ar: 'تائه', name_en: 'Lost', color: '#16A34A' },
+            message: { name_ar: 'رسالة', name_en: 'Message', color: '#7C3AED' }
+        };
+
+        const jarFallbackVerses = [
+            { text: "﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ﴾", english: "And whoever fears Allah - He will make for him a way out and will provide for him from where he does not expect. [At-Talaq: 2-3]", name: "الطلاق ٢-٣ / At-Talaq 2-3", emotionKey: 'afraid', index: 0 },
+            { text: "﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾", english: "For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease. [Ash-Sharh: 5-6]", name: "الشرح ٥-٦ / Ash-Sharh 5-6", emotionKey: 'sad', index: 0 },
+            { text: "﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾", english: "And when My servants ask you concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. [Al-Baqarah: 186]", name: "البقرة ١٨٦ / Al-Baqarah 186", emotionKey: 'alone', index: 0 }
+        ];
+
+        Promise.all([
+            fetch('verses_data.json?v=3').then(res => res.json()),
+            fetch('audio_map.json?v=3').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+        ])
+            .then(([data, aMap]) => {
+                jarVersesData = data;
+                jarAudioMap = aMap || {};
+            })
+            .catch(() => { jarVersesData = null; });
+
+        function updateSoundToggleUI() {
+            const btn = document.getElementById('jarSoundToggle');
+            const icon = document.getElementById('jarSoundIcon');
+            const label = document.getElementById('jarSoundLabel');
+            if (!btn) return;
+            if (jarSoundMuted) {
+                btn.classList.add('muted');
+                icon.className = 'fas fa-volume-mute';
+                label.textContent = 'الصوت مكتوم | Sound Off';
+            } else {
+                btn.classList.remove('muted');
+                icon.className = 'fas fa-volume-up';
+                label.textContent = 'الصوت مفعّل | Sound On';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', updateSoundToggleUI);
+
+        function toggleJarSound() {
+            jarSoundMuted = !jarSoundMuted;
+            localStorage.setItem('jarSoundMuted', jarSoundMuted ? '1' : '0');
+            updateSoundToggleUI();
+        }
+
+        function getAudioContext() {
+            if (jarSoundMuted) return null;
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function createNoiseBuffer(ctx, durationSec) {
+            const sampleRate = ctx.sampleRate;
+            const length = Math.floor(sampleRate * durationSec);
+            const buffer = ctx.createBuffer(1, length, sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            return buffer;
+        }
+
+        // صوت فتح غطاء البرطمان الزجاجي (واقعي بدون ألحان)
+        function playJarOpenSound() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                // احتكاك تدوير الغطاء على عنق الزجاج
+                const twistNoise = ctx.createBufferSource();
+                twistNoise.buffer = createNoiseBuffer(ctx, 0.14);
+                const twistFilter = ctx.createBiquadFilter();
+                twistFilter.type = 'bandpass';
+                twistFilter.frequency.setValueAtTime(950, now);
+                twistFilter.frequency.exponentialRampToValueAtTime(1650, now + 0.12);
+                twistFilter.Q.value = 3.2;
+                const twistGain = ctx.createGain();
+                twistGain.gain.setValueAtTime(0.001, now);
+                twistGain.gain.linearRampToValueAtTime(0.08, now + 0.03);
+                twistGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                twistNoise.connect(twistFilter).connect(twistGain).connect(ctx.destination);
+                twistNoise.start(now);
+                twistNoise.stop(now + 0.14);
+
+                // صوت فك الضغط / انفتاح الغطاء (Pop طبيعي قصير)
+                const popTime = now + 0.09;
+                const oscPop = ctx.createOscillator();
+                const gainPop = ctx.createGain();
+                oscPop.type = 'sine';
+                oscPop.frequency.setValueAtTime(360, popTime);
+                oscPop.frequency.exponentialRampToValueAtTime(115, popTime + 0.055);
+                gainPop.gain.setValueAtTime(0.001, popTime);
+                gainPop.gain.linearRampToValueAtTime(0.2, popTime + 0.008);
+                gainPop.gain.exponentialRampToValueAtTime(0.001, popTime + 0.07);
+                oscPop.connect(gainPop).connect(ctx.destination);
+                oscPop.start(popTime);
+                oscPop.stop(popTime + 0.08);
+
+                // هواء خفيف سريع عند فتح البرطمان
+                const airNoise = ctx.createBufferSource();
+                airNoise.buffer = createNoiseBuffer(ctx, 0.1);
+                const airFilter = ctx.createBiquadFilter();
+                airFilter.type = 'bandpass';
+                airFilter.frequency.setValueAtTime(680, popTime);
+                airFilter.Q.value = 6;
+                const airGain = ctx.createGain();
+                airGain.gain.setValueAtTime(0.001, popTime);
+                airGain.gain.linearRampToValueAtTime(0.07, popTime + 0.015);
+                airGain.gain.exponentialRampToValueAtTime(0.001, popTime + 0.095);
+                airNoise.connect(airFilter).connect(airGain).connect(ctx.destination);
+                airNoise.start(popTime);
+                airNoise.stop(popTime + 0.1);
+            } catch (e) {}
+        }
+
+        // صوت سحب الورقة من داخل البرطمان
+        function playPickPaperSound() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                // حفيف الورقة وهي تنسحب بين الأوراق
+                const slideNoise = ctx.createBufferSource();
+                slideNoise.buffer = createNoiseBuffer(ctx, 0.32);
+                const filter1 = ctx.createBiquadFilter();
+                filter1.type = 'bandpass';
+                filter1.frequency.setValueAtTime(1800, now);
+                filter1.frequency.exponentialRampToValueAtTime(3400, now + 0.25);
+                filter1.Q.value = 1.6;
+
+                const gain1 = ctx.createGain();
+                gain1.gain.setValueAtTime(0.001, now);
+                gain1.gain.linearRampToValueAtTime(0.14, now + 0.05);
+                gain1.gain.linearRampToValueAtTime(0.11, now + 0.18);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.31);
+
+                slideNoise.connect(filter1).connect(gain1).connect(ctx.destination);
+                slideNoise.start(now);
+                slideNoise.stop(now + 0.32);
+
+                // ملامسة خفيفة لحافة الزجاج
+                const rimNoise = ctx.createBufferSource();
+                rimNoise.buffer = createNoiseBuffer(ctx, 0.05);
+                const rimFilter = ctx.createBiquadFilter();
+                rimFilter.type = 'bandpass';
+                rimFilter.frequency.setValueAtTime(2400, now + 0.16);
+                rimFilter.Q.value = 8;
+                const rimGain = ctx.createGain();
+                rimGain.gain.setValueAtTime(0.001, now + 0.16);
+                rimGain.gain.linearRampToValueAtTime(0.045, now + 0.17);
+                rimGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+                rimNoise.connect(rimFilter).connect(rimGain).connect(ctx.destination);
+                rimNoise.start(now + 0.16);
+                rimNoise.stop(now + 0.21);
+            } catch (e) {}
+        }
+
+        // صوت فتح ورقة كانت مطوية (بدون أي نغمات موسيقية)
+        function playUnfoldPaperSound() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                // ثنية الورقة الأولى والثانية عند الفتح
+                [0.01, 0.13].forEach((offset, i) => {
+                    const t0 = now + offset;
+                    const snap = ctx.createBufferSource();
+                    snap.buffer = createNoiseBuffer(ctx, 0.075);
+                    const bp = ctx.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.frequency.setValueAtTime(i === 0 ? 2500 : 3100, t0);
+                    bp.Q.value = 1.9;
+                    const g = ctx.createGain();
+                    g.gain.setValueAtTime(0.001, t0);
+                    g.gain.linearRampToValueAtTime(i === 0 ? 0.15 : 0.12, t0 + 0.012);
+                    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.07);
+                    snap.connect(bp).connect(g).connect(ctx.destination);
+                    snap.start(t0);
+                    snap.stop(t0 + 0.075);
+                });
+
+                // فرد الورقة المستطيلة
+                const smooth = ctx.createBufferSource();
+                smooth.buffer = createNoiseBuffer(ctx, 0.26);
+                const hp = ctx.createBiquadFilter();
+                hp.type = 'highpass';
+                hp.frequency.setValueAtTime(1900, now + 0.14);
+                const gs = ctx.createGain();
+                gs.gain.setValueAtTime(0.001, now + 0.14);
+                gs.gain.linearRampToValueAtTime(0.08, now + 0.2);
+                gs.gain.exponentialRampToValueAtTime(0.001, now + 0.39);
+                smooth.connect(hp).connect(gs).connect(ctx.destination);
+                smooth.start(now + 0.14);
+                smooth.stop(now + 0.4);
+            } catch (e) {}
+        }
+
+        // صوت إقفال غطاء البرطمان
+        function playJarCloseSound() {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                // نزول الغطاء على الفوهة الزجاجية
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.16, now + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+                osc.connect(gain).connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+
+                // إحكام الغطاء الخفيف على الزجاج
+                const sealNoise = ctx.createBufferSource();
+                sealNoise.buffer = createNoiseBuffer(ctx, 0.09);
+                const sealFilter = ctx.createBiquadFilter();
+                sealFilter.type = 'bandpass';
+                sealFilter.frequency.setValueAtTime(1350, now + 0.02);
+                sealFilter.frequency.exponentialRampToValueAtTime(750, now + 0.1);
+                sealFilter.Q.value = 3.5;
+                const sealGain = ctx.createGain();
+                sealGain.gain.setValueAtTime(0.001, now + 0.02);
+                sealGain.gain.linearRampToValueAtTime(0.075, now + 0.04);
+                sealGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                sealNoise.connect(sealFilter).connect(sealGain).connect(ctx.destination);
+                sealNoise.start(now + 0.02);
+                sealNoise.stop(now + 0.11);
+            } catch (e) {}
+        }
+
+        function selectJarEmotion(emotionKey, btn) {
+            selectedJarEmotion = emotionKey;
+            document.querySelectorAll('#jarEmotionPills .jar-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function pickRandomJarVerse() {
+            if (jarVersesData) {
+                const keys = selectedJarEmotion !== 'all' && jarVersesData[selectedJarEmotion]
+                    ? [selectedJarEmotion]
+                    : Object.keys(jarVersesData);
+                const pool = [];
+                keys.forEach(k => {
+                    (jarVersesData[k].verses || []).forEach((v, idx) => {
+                        pool.push({
+                            emotionKey: k,
+                            index: idx,
+                            name: v.name,
+                            text: v.text,
+                            english: extractEnglishTranslation(v.english)
+                        });
+                    });
+                });
+                if (pool.length > 0) {
+                    return pool[Math.floor(Math.random() * pool.length)];
+                }
+            }
+            const fb = jarFallbackVerses[Math.floor(Math.random() * jarFallbackVerses.length)];
+            return fb;
+        }
+
+        function startDigitalJarExperience() {
+            if (isJarAnimating) return;
+            isJarAnimating = true;
+            stopDrawnAudio();
+
+            const wrapper = document.getElementById('simJarWrapper');
+            const risingPaper = document.getElementById('simRisingPaper');
+            const sparkles = document.getElementById('simSparklesBurst');
+            const statusText = document.getElementById('simStatusText');
+            const drawBtn = document.getElementById('simDrawBtn');
+            const card = document.getElementById('drawnPaperCard');
+
+            drawBtn.disabled = true;
+            card.classList.remove('revealed');
+            card.style.display = 'none';
+            wrapper.classList.remove('is-open', 'state-opening', 'state-picking');
+            risingPaper.classList.remove('active');
+            sparkles.classList.remove('active');
+            void wrapper.offsetWidth; // reset animations
+
+            const picked = pickRandomJarVerse();
+            const meta = jarEmotionMeta[picked.emotionKey] || { name_ar: 'آية', name_en: 'Verse', color: '#FF9800' };
+            risingPaper.style.setProperty('--slip-color', meta.color);
+
+            // المرحلة 1: فتح غطاء البرطمان
+            statusText.textContent = 'جارٍ فتح البرطمان... | Opening the jar...';
+            wrapper.classList.add('state-opening', 'is-open');
+            sparkles.classList.add('active');
+            playJarOpenSound();
+
+            // المرحلة 2: سحب القصاصة الورقية من الداخل
+            setTimeout(() => {
+                statusText.textContent = 'جارٍ سحب ورقة لك... | Picking a paper for you...';
+                wrapper.classList.remove('state-opening');
+                wrapper.classList.add('state-picking');
+                risingPaper.classList.add('active');
+                playPickPaperSound();
+            }, 680);
+
+            // المرحلة 3: انفتاح القصاصة المستطيلة أمامك
+            setTimeout(() => {
+                currentDrawnVerse = picked;
+
+                const badge = document.getElementById('drawnPaperBadge');
+                badge.textContent = `${meta.name_ar} | ${meta.name_en}`;
+                badge.style.background = meta.color;
+
+                document.getElementById('drawnPaperArabic').textContent = picked.text;
+                document.getElementById('drawnPaperRef').textContent = picked.name;
+                document.getElementById('drawnPaperEnglish').textContent = picked.english;
+                document.getElementById('drawnReadFullBtn').href = `ayat.html#${picked.emotionKey}_${picked.index}`;
+                card.style.setProperty('--slip-color', meta.color);
+
+                setupDrawnAudio(picked.emotionKey, picked.index);
+                updateDrawnFavoriteButton();
+
+                risingPaper.classList.remove('active');
+                wrapper.classList.remove('state-picking');
+                statusText.textContent = 'تأمل هذه القصاصة ✨ | Take a moment to reflect';
+
+                card.style.display = 'block';
+                void card.offsetWidth;
+                card.classList.add('revealed');
+                playUnfoldPaperSound();
+
+                // المرحلة 4: إقفال البرطمان وعودته ليطفو بهدوء
+                setTimeout(() => {
+                    wrapper.classList.remove('is-open');
+                    playJarCloseSound();
+                    drawBtn.disabled = false;
+                    isJarAnimating = false;
+                }, 550);
+            }, 1550);
+        }
+
+        function toggleDrawnFavorite() {
+            if (!currentDrawnVerse) return;
+            const meta = jarEmotionMeta[currentDrawnVerse.emotionKey] || { name_ar: 'آية', color: '#E91E63' };
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const favoriteId = `verse_${currentDrawnVerse.emotionKey}_${currentDrawnVerse.index}`;
+            const existingIndex = favorites.findIndex(f => f.id === favoriteId);
+
+            if (existingIndex !== -1) {
+                favorites.splice(existingIndex, 1);
+                showNotification('تمت إزالة الآية من المفضلة | Removed from favorites');
+            } else {
+                favorites.push({
+                    id: favoriteId,
+                    type: 'verse',
+                    emotion: meta.name_ar,
+                    name: currentDrawnVerse.name,
+                    text: currentDrawnVerse.text,
+                    emotionKey: currentDrawnVerse.emotionKey,
+                    verseIndex: currentDrawnVerse.index,
+                    color: meta.color
+                });
+                showNotification('تمت إضافة الآية للمفضلة | Added to favorites');
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateDrawnFavoriteButton();
+        }
+
+        function updateDrawnFavoriteButton() {
+            if (!currentDrawnVerse) return;
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const favoriteId = `verse_${currentDrawnVerse.emotionKey}_${currentDrawnVerse.index}`;
+            const isFav = favorites.some(f => f.id === favoriteId);
+            const btn = document.getElementById('drawnFavBtn');
+            const txt = document.getElementById('drawnFavBtnText');
+            if (isFav) {
+                btn.classList.add('active');
+                txt.textContent = 'إزالة من المفضلة | Remove';
+            } else {
+                btn.classList.remove('active');
+                txt.textContent = 'إضافة للمفضلة | Favorite';
+            }
+        }
+
+        function stopDrawnAudio() {
+            jarVerseAudio.pause();
+            jarVerseAudio.currentTime = 0;
+            const icon = document.getElementById('drawnAudioIcon');
+            const text = document.getElementById('drawnAudioText');
+            if (icon) icon.className = 'fas fa-volume-up';
+            if (text) text.textContent = 'استمع | Listen';
+        }
+
+        function setupDrawnAudio(emotionKey, index) {
+            stopDrawnAudio();
+            const btn = document.getElementById('drawnAudioBtn');
+            const src = jarAudioMap[`${emotionKey}_${index}`];
+            if (!src) {
+                if (btn) btn.style.display = 'none';
+                jarVerseAudio.removeAttribute('src');
+                return;
+            }
+            if (btn) btn.style.display = 'inline-flex';
+            jarVerseAudio.src = src;
+            jarVerseAudio.load();
+        }
+
+        function toggleDrawnAudio() {
+            if (!jarVerseAudio.src) return;
+            if (jarVerseAudio.paused) {
+                jarVerseAudio.play().catch(() => {
+                    showNotification('تعذر تشغيل التلاوة | Audio playback failed');
+                });
+            } else {
+                jarVerseAudio.pause();
+            }
+        }
+
+        jarVerseAudio.addEventListener('play', () => {
+            document.getElementById('drawnAudioIcon').className = 'fas fa-pause';
+            document.getElementById('drawnAudioText').textContent = 'إيقاف مؤقت | Pause';
+        });
+        jarVerseAudio.addEventListener('pause', () => {
+            document.getElementById('drawnAudioIcon').className = 'fas fa-volume-up';
+            document.getElementById('drawnAudioText').textContent = 'استمع | Listen';
+        });
+        jarVerseAudio.addEventListener('ended', stopDrawnAudio);
+    </script>
+</body>
+</html>

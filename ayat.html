@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آيات المشاعر - Verses of Emotions - BASIRA IMAN</title>
+    <meta name="description" content="آيات قرآنية مختارة حسب مشاعرك وحالاتك مع التفسير والترجمة الإنجليزية والتلاوة الصوتية للشيخ سعود الشريم.">
+    <meta name="theme-color" content="#1B5E20">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="آيات المشاعر - Verses of Emotions - BASIRA IMAN">
+    <meta property="og:description" content="تصفح آيات المشاعر وتدبرها مع التفسير والترجمة وتلاوة الشيخ سعود الشريم.">
+    <meta property="og:site_name" content="BASIRA IMAN - بصيرة إيمان">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- النقاط البيضاء المتحركة -->
+    <div class="floating-dots" id="floatingDots"></div>
+
+    <!-- تذكير الصلاة على النبي -->
+    <div class="prayer-reminder">
+        <div class="prayer-ar">صل على النبي محمد 💚</div>
+        <div class="prayer-en">Peace and blessings be upon our Prophet Muhammad</div>
+    </div>
+
+    <!-- زر الوضع الداكن/الفاتح -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="تبديل الوضع | Toggle Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="page-header">
+            <a href="index.html" class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-right"></i>
+                <span id="backText">العودة للرئيسية</span>
+                <span class="back-btn-en" id="backTextEn">Back to Home</span>
+            </a>
+            <div class="page-title">
+                <h1 class="title-ar" id="pageTitle">آيات المشاعر</h1>
+                <p class="title-en" id="pageSubtitle">Verses of Emotions</p>
+            </div>
+        </header>
+
+        <!-- شريط البحث -->
+        <section class="search-section" id="searchSection">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="ابحث في الآيات... Search verses...">
+                <button class="search-btn" onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" style="display:none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-hint">
+                <span>يمكنك البحث بالاسم أو النص أو التفسير</span>
+                <span class="search-hint-en">Search by name, text, or tafsir</span>
+            </div>
+        </section>
+
+        <!-- شبكة المشاعر (المستوى الأول) -->
+        <div class="feelings-grid" id="feelingsGrid">
+            <!-- سيتم ملؤها بواسطة JavaScript -->
+        </div>
+
+        <!-- عداد نتائج البحث -->
+        <div class="search-results-count" id="searchResultsCount" style="display: none;"></div>
+
+        <!-- قائمة الآيات (المستوى الثاني) -->
+        <div class="verses-list" id="versesList" style="display: none;">
+            <!-- سيتم ملؤها بواسطة JavaScript -->
+        </div>
+
+        <!-- محتوى الآية (المستوى الثالث) -->
+        <main class="verse-content" id="verseContent" style="display: none;">
+            <!-- نص الآية -->
+            <section class="verse-section">
+                <div class="verse-header">
+                    <h2>نص الآية الكريمة</h2>
+                    <div class="verse-actions">
+                        <div class="font-controls" title="حجم الخط | Font Size">
+                            <button onclick="adjustFontSize(0.1)" class="font-btn" aria-label="تكبير الخط">أ+</button>
+                            <button onclick="resetFontSize()" class="font-btn" aria-label="الحجم الافتراضي">أ</button>
+                            <button onclick="adjustFontSize(-0.1)" class="font-btn" aria-label="تصغير الخط">أ-</button>
+                        </div>
+                        <button onclick="copyVerse()" class="action-btn copy-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i>
+                            <span>نسخ</span>
+                            <span class="action-btn-en">Copy</span>
+                        </button>
+                        <button onclick="shareVerse()" class="action-btn share-btn" id="shareBtn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>مشاركة</span>
+                            <span class="action-btn-en">Share</span>
+                        </button>
+                        <button onclick="toggleFavorite()" class="action-btn favorite-btn" id="favoriteBtn">
+                            <i class="fas fa-heart"></i>
+                            <span id="favoriteBtnText">إضافة للمفضلة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="verse-text-container" id="verseTextContainer">
+                    <p class="verse-text" id="verseText"></p>
+                </div>
+                <div class="verse-audio-player" id="verseAudioPlayer" style="display: none;">
+                    <button type="button" class="audio-play-btn" id="verseAudioBtn" onclick="toggleVerseAudio()" aria-label="تشغيل التلاوة | Play Recitation">
+                        <i class="fas fa-play" id="verseAudioIcon"></i>
+                    </button>
+                    <div class="audio-info">
+                        <div class="audio-reciter">
+                            <span class="audio-reciter-ar">تلاوة الشيخ سعود الشريم</span>
+                            <span class="audio-reciter-en">Sheikh Saud Al-Shuraim</span>
+                        </div>
+                        <div class="audio-progress-wrap">
+                            <input type="range" class="audio-progress" id="verseAudioProgress" min="0" max="100" value="0" oninput="seekVerseAudio(this.value)" aria-label="تقدم التلاوة">
+                            <span class="audio-time" id="verseAudioTime">0:00 / 0:00</span>
+                        </div>
+                    </div>
+                    <button type="button" class="audio-repeat-btn" id="verseAudioRepeat" onclick="toggleVerseRepeat()" title="تكرار الآية | Repeat Verse">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- التفسير -->
+            <section class="interpretation-section">
+                <div class="section-header">
+                    <h2>التفسير والشرح</h2>
+                    <div class="section-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                </div>
+                <div class="interpretation-content" id="tafsirContent">
+                </div>
+            </section>
+
+            <!-- الترجمة الإنجليزية -->
+            <section class="english-section">
+                <div class="section-header">
+                    <h2>English Translation & Commentary</h2>
+                    <div class="section-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                </div>
+                <div class="english-content" id="englishContent">
+                </div>
+            </section>
+
+            <!-- التنقل بين الآيات -->
+            <nav class="verse-nav-bar" aria-label="التنقل بين الآيات">
+                <button onclick="navigateVerse(-1)" class="verse-nav-btn" id="prevVerseBtn">
+                    <i class="fas fa-chevron-right"></i>
+                    <div class="verse-nav-text">
+                        <span class="verse-nav-label">الآية السابقة | Previous</span>
+                        <span class="verse-nav-name" id="prevVerseName">-</span>
+                    </div>
+                </button>
+                <button onclick="navigateVerse(1)" class="verse-nav-btn" id="nextVerseBtn" style="text-align: left;">
+                    <div class="verse-nav-text" style="align-items: flex-end;">
+                        <span class="verse-nav-label">الآية التالية | Next</span>
+                        <span class="verse-nav-name" id="nextVerseName">-</span>
+                    </div>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </nav>
+        </main>
+    </div>
+
+    <script src="app.js?v=2"></script>
+    <script>
+        // تحميل البيانات
+        let versesData = null;
+        let audioMap = {};
+        let verseAudio = new Audio();
+        let verseAudioRepeat = false;
+        let currentEmotion = null;
+        let currentVerseIndex = null;
+        let currentEmotionColor = '#4CAF50';
+        let transitionTimer = null;
+        let searchDebounceTimer = null;
+
+        // تعريف المشاعر مع ألوانها
+        const emotionsConfig = [
+            { key: 'happy', name_ar: 'سعيد', name_en: 'Happy', icon: '<i class="fas fa-star-and-crescent"></i>', color: '#D49B00' },
+            { key: 'angry', name_ar: 'الغضب', name_en: 'Angry', icon: '<i class="fas fa-mosque"></i>', color: '#DC2626' },
+            { key: 'sad', name_ar: 'حزن', name_en: 'Sad', icon: '<i class="fas fa-cloud-rain"></i>', color: '#2563EB' },
+            { key: 'alone', name_ar: 'وحدة', name_en: 'Alone', icon: '<i class="fas fa-moon"></i>', color: '#6B7280' },
+            { key: 'penitent', name_ar: 'الندم', name_en: 'Penitent', icon: '<i class="fas fa-hands-praying"></i>', color: '#795548' },
+            { key: 'afraid', name_ar: 'الخوف', name_en: 'Afraid', icon: '<i class="fas fa-kaaba"></i>', color: '#18181B' },
+            { key: 'lost', name_ar: 'تائه', name_en: 'Lost', icon: '<i class="fas fa-compass"></i>', color: '#16A34A' },
+            { key: 'message', name_ar: 'رسالة', name_en: 'Message', icon: '<i class="fas fa-envelope-open-text"></i>', color: '#7C3AED' }
+        ];
+
+        function openFromHash() {
+            if (!versesData) return;
+            const hash = window.location.hash;
+            if (hash && hash.includes('_')) {
+                const parts = hash.substring(1).split('_');
+                const emotionKey = parts[0];
+                const verseIndex = parseInt(parts[1], 10);
+                if (versesData[emotionKey] && versesData[emotionKey].verses[verseIndex]) {
+                    showVerse(emotionKey, verseIndex);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // تحميل البيانات وخريطة الصوتيات من الملفات
+        Promise.all([
+            fetch('verses_data.json?v=3').then(response => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.json();
+            }),
+            fetch('audio_map.json?v=3').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+        ])
+            .then(([data, aMap]) => {
+                versesData = data;
+                audioMap = aMap || {};
+                if (!openFromHash()) {
+                    showFeelings();
+                }
+            })
+            .catch(error => {
+                console.error('خطأ في تحميل البيانات:', error);
+                document.getElementById('feelingsGrid').innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #ffffff; font-size: 1.1rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 12px;">⚠️</div>
+                        <div>تعذر تحميل الآيات، يرجى تحديث الصفحة</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 6px; font-family: 'Roboto', sans-serif;">Failed to load verses. Please refresh the page.</div>
+                    </div>`;
+            });
+
+        window.addEventListener('hashchange', function() {
+            if (!openFromHash()) {
+                showFeelings();
+            }
+        });
+
+        // عرض المشاعر (المستوى الأول)
+        function showFeelings() {
+            stopVerseAudio();
+            const feelingsGrid = document.getElementById('feelingsGrid');
+            const versesList = document.getElementById('versesList');
+            const verseContent = document.getElementById('verseContent');
+            const searchSection = document.getElementById('searchSection');
+
+            animateTransition(() => {
+                feelingsGrid.style.display = 'grid';
+                versesList.style.display = 'none';
+                verseContent.style.display = 'none';
+                searchSection.style.display = 'block';
+                document.getElementById('searchResultsCount').style.display = 'none';
+                try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+
+                document.getElementById('pageTitle').textContent = 'آيات المشاعر';
+                document.getElementById('pageSubtitle').textContent = 'Verses of Emotions';
+                document.getElementById('backBtn').href = 'index.html';
+                document.getElementById('backBtn').onclick = null;
+                document.getElementById('backText').textContent = 'العودة للرئيسية';
+                document.getElementById('backTextEn').textContent = 'Back to Home';
+
+                feelingsGrid.innerHTML = emotionsConfig.map(emotion => {
+                    const data = versesData[emotion.key];
+                    const count = data && data.verses ? data.verses.length : 0;
+                    return `
+                        <a href="#" onclick="showVersesList('${emotion.key}'); return false;" class="feeling-card" data-emotion="${emotion.key}" style="--feeling-color: ${emotion.color}">
+                            <div class="feeling-icon" style="color: ${emotion.color}">${emotion.icon}</div>
+                            <div class="feeling-content">
+                                <div class="feeling-title">${emotion.name_ar}</div>
+                                <div class="feeling-title-en">${emotion.name_en}</div>
+                                <div class="verses-count">${count} آية</div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            });
+        }
+
+        // عرض قائمة الآيات (المستوى الثاني)
+        function showVersesList(emotionKey) {
+            stopVerseAudio();
+            currentEmotion = emotionKey;
+            const data = versesData[emotionKey];
+            const emotionCfg = emotionsConfig.find(e => e.key === emotionKey);
+            currentEmotionColor = emotionCfg ? emotionCfg.color : '#4CAF50';
+
+            const feelingsGrid = document.getElementById('feelingsGrid');
+            const versesList = document.getElementById('versesList');
+            const verseContent = document.getElementById('verseContent');
+            const searchSection = document.getElementById('searchSection');
+
+            animateTransition(() => {
+                feelingsGrid.style.display = 'none';
+                versesList.style.display = 'grid';
+                verseContent.style.display = 'none';
+                searchSection.style.display = 'block';
+                document.getElementById('searchResultsCount').style.display = 'none';
+                try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+
+                document.getElementById('pageTitle').textContent = 'آيات ' + data.name_ar;
+                document.getElementById('pageSubtitle').textContent = 'Verses of ' + data.name_en;
+                document.getElementById('backBtn').href = '#';
+                document.getElementById('backBtn').onclick = function() { showFeelings(); return false; };
+                document.getElementById('backText').textContent = 'العودة لآيات المشاعر';
+                document.getElementById('backTextEn').textContent = 'Back to Verses';
+
+                versesList.innerHTML = data.verses.map((verse, index) => {
+                    return `
+                        <a href="#" onclick="showVerse('${emotionKey}', ${index}); return false;" class="verse-item" style="--verse-color: ${currentEmotionColor}">
+                            <div class="verse-item-title">${escapeHtml(verse.name)}</div>
+                        </a>
+                    `;
+                }).join('');
+
+                window.scrollTo(0, 0);
+            });
+        }
+
+        // عرض الآية الكاملة (المستوى الثالث)
+        function showVerse(emotionKey, verseIndex) {
+            clearTimeout(searchDebounceTimer);
+            currentEmotion = emotionKey;
+            currentVerseIndex = verseIndex;
+
+            const data = versesData[emotionKey];
+            const verse = data.verses[verseIndex];
+            const emotionCfg = emotionsConfig.find(e => e.key === emotionKey);
+            currentEmotionColor = emotionCfg ? emotionCfg.color : '#4CAF50';
+
+            const feelingsGrid = document.getElementById('feelingsGrid');
+            const versesList = document.getElementById('versesList');
+            const verseContent = document.getElementById('verseContent');
+            const searchSection = document.getElementById('searchSection');
+
+            animateTransition(() => {
+                feelingsGrid.style.display = 'none';
+                versesList.style.display = 'none';
+                verseContent.style.display = 'block';
+                searchSection.style.display = 'none';
+                document.getElementById('searchResultsCount').style.display = 'none';
+                try { history.replaceState(null, '', `#${emotionKey}_${verseIndex}`); } catch (e) {}
+
+                document.getElementById('pageTitle').textContent = verse.name;
+                document.getElementById('pageSubtitle').textContent = data.name_en + ' Verse';
+                document.getElementById('backBtn').href = '#';
+                document.getElementById('backBtn').onclick = function() { showVersesList(emotionKey); return false; };
+                document.getElementById('backText').textContent = 'العودة لقائمة ' + data.name_ar;
+                document.getElementById('backTextEn').textContent = 'Back to ' + data.name_en + ' List';
+
+                // نص الآية مع لون المشاعر
+                document.getElementById('verseText').textContent = verse.text;
+                const verseTextContainer = document.getElementById('verseTextContainer');
+                verseTextContainer.style.borderRightColor = currentEmotionColor;
+                verseTextContainer.style.boxShadow = `0 4px 20px ${currentEmotionColor}30`;
+
+                // التفسير
+                const tafsirParagraphs = verse.tafsir_ar.split('\n\n').filter(p => p.trim());
+                document.getElementById('tafsirContent').innerHTML = tafsirParagraphs.map(p => 
+                    `<p>${escapeHtml(p.trim())}</p>`
+                ).join('');
+
+                // الترجمة الإنجليزية
+                const englishParts = verse.english.split('\n\n').filter(p => p.trim());
+                document.getElementById('englishContent').innerHTML = englishParts.map(part => {
+                    part = part.trim();
+                    if (part.startsWith('Allah says:') || part.includes('﴿') || part.includes('[')) {
+                        return `<p class="english-verse">${escapeHtml(part)}</p>`;
+                    } else {
+                        return `<p>${escapeHtml(part)}</p>`;
+                    }
+                }).join('');
+
+                // تحديث زر المفضلة وحجم الخط والتنقل والصوتيات
+                updateFavoriteButton();
+                applySavedFontSize();
+                updateVerseNavigation();
+                setupVerseAudio(emotionKey, verseIndex);
+
+                window.scrollTo(0, 0);
+            });
+        }
+
+        function normalizeArabic(text) {
+            if (!text) return '';
+            return text
+                .toLowerCase()
+                .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '') // إزالة التشكيل وعلامات الوقف القرآنية
+                .replace(/\u0640/g, '') // إزالة التطويل
+                .replace(/[أإآٱ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/ؤ/g, 'و')
+                .replace(/ئ/g, 'ي');
+        }
+
+        // البحث في الآيات - محسّن
+        function performSearch() {
+            if (!versesData) return;
+            const searchTerm = document.getElementById('searchInput').value.trim();
+
+            if (!searchTerm) {
+                clearSearch();
+                return;
+            }
+
+            // عرض زر المسح
+            document.getElementById('searchClearBtn').style.display = 'flex';
+
+            const feelingsGrid = document.getElementById('feelingsGrid');
+            const versesList = document.getElementById('versesList');
+            const verseContent = document.getElementById('verseContent');
+
+            animateTransition(() => {
+                feelingsGrid.style.display = 'none';
+                versesList.style.display = 'grid';
+                verseContent.style.display = 'none';
+
+                document.getElementById('pageTitle').textContent = 'نتائج البحث';
+                document.getElementById('pageSubtitle').textContent = 'Search Results';
+                document.getElementById('backBtn').href = '#';
+                document.getElementById('backBtn').onclick = function() { clearSearch(); return false; };
+                document.getElementById('backText').textContent = 'العودة لآيات المشاعر';
+                document.getElementById('backTextEn').textContent = 'Back to Verses';
+
+                // تحسين البحث: تقسيم المصطلحات وتطبيع النص العربي والعثماني
+                const searchTerms = normalizeArabic(searchTerm)
+                    .split(/\s+/)
+                    .filter(t => t.length > 0);
+
+                let scoredResults = [];
+
+                Object.keys(versesData).forEach(emotionKey => {
+                    const data = versesData[emotionKey];
+                    const emotionCfg = emotionsConfig.find(e => e.key === emotionKey);
+                    data.verses.forEach((verse, index) => {
+                        const verseNameNorm = normalizeArabic(verse.name);
+                        const verseTextNorm = normalizeArabic(verse.text);
+                        const tafsirNorm = normalizeArabic(verse.tafsir_ar);
+                        const englishNorm = (verse.english || '').toLowerCase();
+
+                        let score = 0;
+                        let matchedTerms = 0;
+
+                        searchTerms.forEach(term => {
+                            let termMatched = false;
+                            if (verseNameNorm.includes(term)) {
+                                score += 10;
+                                termMatched = true;
+                            }
+                            if (verseTextNorm.includes(term)) {
+                                score += 5;
+                                termMatched = true;
+                            }
+                            if (tafsirNorm.includes(term)) {
+                                score += 3;
+                                termMatched = true;
+                            }
+                            if (englishNorm.includes(term)) {
+                                score += 2;
+                                termMatched = true;
+                            }
+                            if (termMatched) matchedTerms++;
+                        });
+
+                        if (matchedTerms > 0) {
+                            // أولوية إضافية عند تطابق جميع كلمات البحث
+                            if (searchTerms.length > 1 && matchedTerms === searchTerms.length) {
+                                score += 20;
+                            }
+                            scoredResults.push({
+                                emotionKey: emotionKey,
+                                index: index,
+                                verse: verse,
+                                score: score,
+                                color: emotionCfg ? emotionCfg.color : '#4CAF50'
+                            });
+                        }
+                    });
+                });
+
+                // ترتيب حسب الأهمية
+                scoredResults.sort((a, b) => b.score - a.score);
+
+                const countEl = document.getElementById('searchResultsCount');
+                if (scoredResults.length === 0) {
+                    countEl.style.display = 'none';
+                    versesList.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #ffffff; font-size: 1.2rem;">
+                            <div style="font-size: 3rem; margin-bottom: 15px;">🔍</div>
+                            <div>لم يتم العثور على نتائج</div>
+                            <div style="font-size: 0.9rem; color: rgba(255,255,255,0.75); margin-top: 10px;">No results found</div>
+                        </div>`;
+                } else {
+                    const n = scoredResults.length;
+                    const arCountHtml = n === 1 ? '<strong>آية واحدة</strong>' : n === 2 ? '<strong>آيتين</strong>' : `<strong>${n}</strong> ${n >= 3 && n <= 10 ? 'آيات' : 'آية'}`;
+                    countEl.style.display = 'flex';
+                    countEl.innerHTML = `<span>تم العثور على ${arCountHtml}</span><span class="search-results-count-en">Found ${n} ${n === 1 ? 'verse' : 'verses'}</span>`;
+                    versesList.innerHTML = scoredResults.map(result => {
+                        const rawText = (result.verse.text || '').trim();
+                        const snippet = rawText.length > 90 ? rawText.substring(0, 90) + '...' : rawText;
+                        return `
+                            <a href="#" onclick="showVerse('${result.emotionKey}', ${result.index}); return false;" class="verse-item" data-emotion="${result.emotionKey}" style="--verse-color: ${result.color}">
+                                <div class="verse-item-title">${escapeHtml(result.verse.name)}</div>
+                                <div class="verse-item-emotion" style="color: ${result.color}">${escapeHtml(versesData[result.emotionKey].name_ar)}</div>
+                                <div class="verse-item-snippet">${escapeHtml(snippet)}</div>
+                            </a>
+                        `;
+                    }).join('');
+                }
+
+                window.scrollTo(0, 0);
+            });
+        }
+
+        // مسح البحث
+        function clearSearch() {
+            clearTimeout(searchDebounceTimer);
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClearBtn').style.display = 'none';
+            showFeelings();
+        }
+
+        // البحث عند الضغط على Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        clearTimeout(searchDebounceTimer);
+                        performSearch();
+                    }
+                });
+                // بحث فوري عند الكتابة (مع تأخير)
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(searchDebounceTimer);
+                    searchDebounceTimer = setTimeout(() => {
+                        if (this.value.trim().length > 0) {
+                            performSearch();
+                        } else {
+                            clearSearch();
+                        }
+                    }, 300);
+                });
+            }
+        });
+
+        // إدارة المفضلة
+        function toggleFavorite() {
+            if (!currentEmotion || currentVerseIndex === null) return;
+
+            const data = versesData[currentEmotion];
+            const verse = data.verses[currentVerseIndex];
+
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+            const favoriteId = `verse_${currentEmotion}_${currentVerseIndex}`;
+            const existingIndex = favorites.findIndex(f => f.id === favoriteId);
+
+            if (existingIndex !== -1) {
+                favorites.splice(existingIndex, 1);
+                showNotification('تم إزالة الآية من المفضلة | Removed from favorites');
+            } else {
+                favorites.push({
+                    id: favoriteId,
+                    type: 'verse',
+                    emotion: data.name_ar,
+                    name: verse.name,
+                    text: verse.text,
+                    emotionKey: currentEmotion,
+                    verseIndex: currentVerseIndex,
+                    color: currentEmotionColor
+                });
+                showNotification('تمت إضافة الآية للمفضلة | Added to favorites');
+            }
+
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavoriteButton();
+        }
+
+        function updateFavoriteButton() {
+            if (!currentEmotion || currentVerseIndex === null) return;
+
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const favoriteId = `verse_${currentEmotion}_${currentVerseIndex}`;
+            const isFavorite = favorites.some(f => f.id === favoriteId);
+
+            const btn = document.getElementById('favoriteBtn');
+            const btnText = document.getElementById('favoriteBtnText');
+
+            if (isFavorite) {
+                btn.classList.add('active');
+                btnText.textContent = 'إزالة من المفضلة | Remove';
+            } else {
+                btn.classList.remove('active');
+                btnText.textContent = 'إضافة للمفضلة | Add to Favorites';
+            }
+        }
+
+        // انتقال سلس بين الصفحات
+        function animateTransition(callback) {
+            clearTimeout(transitionTimer);
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            container.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+            transitionTimer = setTimeout(() => {
+                callback();
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // نسخ الآية
+        function copyVerse() {
+            if (!currentEmotion || currentVerseIndex === null) return;
+            const verse = versesData[currentEmotion].verses[currentVerseIndex];
+            const copyText = `${verse.text}\n\n— ${verse.name}\nBASIRA IMAN`;
+            writeToClipboard(copyText, 'تم نسخ الآية الكريمة | Verse copied');
+        }
+
+        // مشاركة الآية
+        function shareVerse() {
+            if (!currentEmotion || currentVerseIndex === null) return;
+            const verse = versesData[currentEmotion].verses[currentVerseIndex];
+            const shareUrl = window.location.href;
+            const shareText = `${verse.text}\n\n— ${verse.name}\n`;
+            if (navigator.share) {
+                navigator.share({
+                    title: `BASIRA IMAN - ${verse.name}`,
+                    text: shareText,
+                    url: shareUrl
+                }).catch(err => {
+                    if (err && err.name !== 'AbortError') {
+                        writeToClipboard(`${shareText}${shareUrl}`, 'تم نسخ رابط الآية للمشاركة | Verse link copied');
+                    }
+                });
+            } else {
+                writeToClipboard(`${shareText}${shareUrl}`, 'تم نسخ رابط الآية للمشاركة | Verse link copied');
+            }
+        }
+
+        function writeToClipboard(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showNotification(successMsg))
+                    .catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showNotification(successMsg);
+            } catch (e) {
+                showNotification('تعذر النسخ | Copy failed');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // التحكم بحجم الخط
+        function getFontScale() {
+            const val = parseFloat(localStorage.getItem('verseFontScale') || '1');
+            return Number.isFinite(val) ? Math.min(1.45, Math.max(0.85, val)) : 1;
+        }
+
+        function applySavedFontSize() {
+            const scale = getFontScale();
+            document.getElementById('verseContent').style.setProperty('--verse-font-scale', scale.toFixed(2));
+        }
+
+        function adjustFontSize(delta) {
+            const next = Math.min(1.45, Math.max(0.85, Math.round((getFontScale() + delta) * 100) / 100));
+            localStorage.setItem('verseFontScale', String(next));
+            applySavedFontSize();
+        }
+
+        function resetFontSize() {
+            localStorage.setItem('verseFontScale', '1');
+            applySavedFontSize();
+            showNotification('تمت إعادة حجم الخط الافتراضي | Font size reset');
+        }
+
+        // التنقل بين الآيات داخل نفس الشعور
+        function updateVerseNavigation() {
+            if (!currentEmotion || currentVerseIndex === null) return;
+            const verses = versesData[currentEmotion].verses;
+            const prevBtn = document.getElementById('prevVerseBtn');
+            const nextBtn = document.getElementById('nextVerseBtn');
+            const prevName = document.getElementById('prevVerseName');
+            const nextName = document.getElementById('nextVerseName');
+
+            if (currentVerseIndex > 0) {
+                prevBtn.disabled = false;
+                prevName.textContent = verses[currentVerseIndex - 1].name;
+            } else {
+                prevBtn.disabled = true;
+                prevName.textContent = 'بداية القائمة | Start';
+            }
+
+            if (currentVerseIndex < verses.length - 1) {
+                nextBtn.disabled = false;
+                nextName.textContent = verses[currentVerseIndex + 1].name;
+            } else {
+                nextBtn.disabled = true;
+                nextName.textContent = 'نهاية القائمة | End';
+            }
+        }
+
+        function navigateVerse(step) {
+            if (!currentEmotion || currentVerseIndex === null) return;
+            const verses = versesData[currentEmotion].verses;
+            const targetIndex = currentVerseIndex + step;
+            if (targetIndex >= 0 && targetIndex < verses.length) {
+                showVerse(currentEmotion, targetIndex);
+            }
+        }
+
+        // مشغل التلاوة الصوتية للآيات (الشيخ سعود الشريم)
+        function formatAudioTime(sec) {
+            if (!Number.isFinite(sec) || sec < 0) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function stopVerseAudio() {
+            verseAudio.pause();
+            verseAudio.currentTime = 0;
+            const btn = document.getElementById('verseAudioBtn');
+            const icon = document.getElementById('verseAudioIcon');
+            if (btn) btn.classList.remove('playing');
+            if (icon) icon.className = 'fas fa-play';
+        }
+
+        function setupVerseAudio(emotionKey, verseIndex) {
+            stopVerseAudio();
+            const playerEl = document.getElementById('verseAudioPlayer');
+            const progressEl = document.getElementById('verseAudioProgress');
+            const timeEl = document.getElementById('verseAudioTime');
+            const src = audioMap[`${emotionKey}_${verseIndex}`];
+            if (!src) {
+                playerEl.style.display = 'none';
+                verseAudio.removeAttribute('src');
+                return;
+            }
+            playerEl.style.display = 'flex';
+            progressEl.value = 0;
+            timeEl.textContent = '0:00 / 0:00';
+            verseAudio.src = src;
+            verseAudio.load();
+        }
+
+        function toggleVerseAudio() {
+            if (!verseAudio.src) return;
+            if (verseAudio.paused) {
+                verseAudio.play().catch(() => {
+                    showNotification('تعذر تشغيل الملف الصوتي | Audio playback failed');
+                });
+            } else {
+                verseAudio.pause();
+            }
+        }
+
+        function seekVerseAudio(pct) {
+            if (Number.isFinite(verseAudio.duration) && verseAudio.duration > 0) {
+                verseAudio.currentTime = (pct / 100) * verseAudio.duration;
+            }
+        }
+
+        function toggleVerseRepeat() {
+            verseAudioRepeat = !verseAudioRepeat;
+            verseAudio.loop = verseAudioRepeat;
+            document.getElementById('verseAudioRepeat').classList.toggle('active', verseAudioRepeat);
+        }
+
+        verseAudio.addEventListener('play', () => {
+            document.getElementById('verseAudioBtn').classList.add('playing');
+            document.getElementById('verseAudioIcon').className = 'fas fa-pause';
+        });
+        verseAudio.addEventListener('pause', () => {
+            document.getElementById('verseAudioBtn').classList.remove('playing');
+            document.getElementById('verseAudioIcon').className = 'fas fa-play';
+        });
+        verseAudio.addEventListener('ended', () => {
+            if (!verseAudioRepeat) {
+                stopVerseAudio();
+                document.getElementById('verseAudioProgress').value = 0;
+            }
+        });
+        verseAudio.addEventListener('loadedmetadata', () => {
+            document.getElementById('verseAudioTime').textContent = `0:00 / ${formatAudioTime(verseAudio.duration)}`;
+        });
+        verseAudio.addEventListener('timeupdate', () => {
+            const dur = verseAudio.duration || 0;
+            const cur = verseAudio.currentTime || 0;
+            if (dur > 0) {
+                document.getElementById('verseAudioProgress').value = Math.min(100, (cur / dur) * 100);
+            }
+            document.getElementById('verseAudioTime').textContent = `${formatAudioTime(cur)} / ${formatAudioTime(dur)}`;
+        });
+    </script>
+</body>
+</html>
